@@ -7,7 +7,7 @@ export async function POST(req) {
   if (!p.success) return fail("Enter a valid email and password.", 422);
   await db();
   const user = await M.User.findOne({ email: p.data.email.toLowerCase() }).select("+passwordHash");
-  if (!user || !(await bcrypt.compare(p.data.password, user.passwordHash))) return fail("Incorrect email or password.", 401);
+  if (!user || !user.passwordHash || !(await bcrypt.compare(p.data.password, user.passwordHash))) return fail("Incorrect email or password.", 401);
   if (!user.isActive) return fail("This account has been deactivated. Contact the administrator.", 403);
   await setSession(user);
   return ok({ user: publicUser(user) });
