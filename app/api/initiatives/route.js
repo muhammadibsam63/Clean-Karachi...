@@ -1,0 +1,11 @@
+import { z } from "zod"; import { db } from "@/lib/db"; import { M } from "@/lib/models";
+import { ok, fail, requireRole, audit, notify } from "@/lib/server";
+export async function GET(){ await db(); return ok({items: await M.Initiative.find().sort({createdAt:-1}).populate("organization","name verificationStatus").lean()}); }
+const schema=z.object({id:z.string().optional(),name:z.string().min(3).max(180),kind:z.enum(["Tree Plantation","Green Space","Urban Cooling","Community Cooling"]).default("Tree Plantation"),location:z.string().max(300).optional(),area:z.string().max(60).optional(),lat:z.number().optional(),lng:z.number().optional(),description:z.string().max(4000).optional(),targetTrees:z.number().min(0).optional(),progress:z.number().min(0).max(100).optional(),status:z.enum(["Proposed","Approved","In Progress","Completed"]).optional(),verifiedTrees:z.number().min(0).optional(),verified:z.boolean().optional(),images:z.array(z.string().max(3000000)).max(6).default([])});
+export async function POST(req){ const {user,error}=await requireRole("organization","municipal_authority","super_admin"); if(error)return error; await db();
+ if(user.role==="organization"){ const org=await M.Organization.findById(user.organization); if(!org||org.verificationStatus!=="Verified") return fail("Only verified organizations can create initiatives.",403); }
+ const p=schema.safeParse(await req.json().catch(()=>({}))); if(!p.success) return fail(p.error.issues[0].message,422);
+ const data={...p.data}; if(user.role==="organization"){ delete data.verifiedTrees; delete data.verified; data.status="Proposed"; }
+ const item=p.data.id?await M.Initiative.findByIdAndUpdate(p.data.id,data,{new:true}):await M.Initiative.create({...data,organizer:user._id,organization:user.organization});
+ await audit(user,"initiative.save","Initiative",item._id,item.name); return ok({initiative:item},p.data.id?200:201); }
+export async function DELETE(req){ const {user,error}=await requireRole("super_admin","municipal_authority"); if(error)return error; const {id}=await req.json().catch(()=>({})); await M.Initiative.findByIdAndDelete(id); await audit(user,"initiative.delete","Initiative",id); return ok({deleted:true}); }
