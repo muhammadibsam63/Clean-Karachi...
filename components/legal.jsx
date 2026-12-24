@@ -1,16 +1,41 @@
 "use client";
-import { PageHero, Section } from "./public";
+import { PageHero } from "./public";
+import { Reveal } from "./motion";
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
 const Doc = ({ eyebrow, title, text, sections }) => (<>
   <PageHero eyebrow={eyebrow} title={title} text={text} />
-  <Section>
-    <div className="mx-auto max-w-3xl space-y-8">
-      {sections.map(([h, body]) => (
-        <div key={h}><h2 className="font-display text-xl font-bold text-goldbright">{h}</h2>
-          {body.map((p, i) => <p key={i} className="mt-2.5 leading-relaxed text-sub">{p}</p>)}</div>
-      ))}
-      <p className="text-sm text-mute">Last updated: December 2026. Questions: muhammadibsam63@gmail.com</p>
+  <section className="relative overflow-hidden">
+    <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
+      <Reveal className="lg:sticky lg:top-24 lg:col-span-4">
+        <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.32em] text-[#D6AD55]"><span className="h-px w-10 bg-[#D6AD55]" />Contents</p>
+        <nav aria-label={`${eyebrow} contents`} className="mt-6 border-t border-[rgba(214,173,85,.14)]">
+          {sections.map(([h], i) => (
+            <a key={h} href={`#${slug(h)}`} className="group flex min-h-[48px] items-center gap-4 border-b border-[rgba(214,173,85,.14)] py-3 text-sm font-semibold text-[#A1A1A1] transition hover:bg-[#0A0A0A] hover:text-[#F4D184] sm:px-3">
+              <span className="font-display text-xs font-extrabold text-[#A98239]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="min-w-0 flex-1">{h}</span>
+              <span className="h-px w-5 bg-[rgba(214,173,85,.3)] transition-all group-hover:w-9 group-hover:bg-[#D6AD55]" aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
+        <p className="mt-6 text-sm leading-relaxed text-[#696969]">Last updated: December 2026.<br />Questions: <a href="mailto:muhammadibsam63@gmail.com" className="break-all text-[#D6AD55] hover:underline">muhammadibsam63@gmail.com</a></p>
+      </Reveal>
+      <Reveal className="min-w-0 lg:col-span-8" delay={0.08}>
+        <div className="border-t border-[rgba(214,173,85,.14)]">
+          {sections.map(([h, body], i) => (
+            <article key={h} id={slug(h)} data-stagger className="group scroll-mt-28 border-b border-[rgba(214,173,85,.14)] py-9 first:pt-2 sm:py-11">
+              <p className="text-[11px] font-bold uppercase tracking-[0.32em] text-[#A98239]">Section {String(i + 1).padStart(2, "0")}</p>
+              <h2 className="font-display mt-3 break-words text-2xl font-extrabold tracking-tight transition group-hover:text-[#F4D184] sm:text-3xl">{h}</h2>
+              <span className="mt-4 block h-px w-12 bg-[#D6AD55] transition-all group-hover:w-20" aria-hidden="true" />
+              {body.map((p, j) => <p key={j} className="mt-4 max-w-3xl leading-[1.85] text-[#A1A1A1]">{p}</p>)}
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-[#696969]">Last updated: December 2026. Questions: muhammadibsam63@gmail.com</p>
+      </Reveal>
     </div>
-  </Section>
+  </section>
 </>);
 
 export const PrivacyPage = () => <Doc eyebrow="Privacy Policy" title="Your data, handled with care" text="How CleanKarachi collects, uses and protects personal information."

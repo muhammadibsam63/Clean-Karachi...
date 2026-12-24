@@ -45,15 +45,15 @@ check("unauth report create 401", (await call("/api/reports", { method: "POST", 
 check("wrong password 401", (await login("citizen@cleankarachi.demo", "wrong-password")).status === 401);
 
 // Full workflow: citizen → authority → team → verify → resolved → notification + rewards
-const citizen = await login("citizen@cleankarachi.demo", "Citizen@123");
+const citizen = await login(process.env.DEMO_CITIZEN_EMAIL||"citizen@cleankarachi.demo", process.env.DEMO_CITIZEN_PASSWORD||"Citizen@123");
 check("citizen login", citizen.status === 200 && citizen.data.user.role === "citizen");
-const authority = await login("authority@cleankarachi.demo", "Authority@123");
+const authority = await login(process.env.DEMO_AUTHORITY_EMAIL||"authority@cleankarachi.demo", process.env.DEMO_AUTHORITY_PASSWORD||"Authority@123");
 check("authority login", authority.status === 200);
-const team = await login("team@cleankarachi.demo", "Team@12345");
+const team = await login(process.env.DEMO_TEAM_EMAIL||"team@cleankarachi.demo", process.env.DEMO_TEAM_PASSWORD||"Team@12345");
 check("team login", team.status === 200);
-const admin = await login("admin@cleankarachi.demo", "Admin@12345");
+const admin = await login(process.env.DEMO_ADMIN_EMAIL||"admin@cleankarachi.demo", process.env.DEMO_ADMIN_PASSWORD||"Admin@12345");
 check("admin login", admin.status === 200);
-const org = await login("org@cleankarachi.demo", "Org@123456");
+const org = await login(process.env.DEMO_ORG_EMAIL||"org@cleankarachi.demo", process.env.DEMO_ORG_PASSWORD||"Org@123456");
 check("org login (verified sample org)", org.status === 200);
 
 const created = await call("/api/reports", { method: "POST", cookie: citizen.cookie, body: { title: "Smoke test garbage pile", description: "Smoke test: garbage pile blocking the footpath near the market.", category: "Garbage Piles", severity: "High", area: "Saddar", landmark: "Smoke test landmark", lat: 24.862, lng: 67.011, images: [] } });

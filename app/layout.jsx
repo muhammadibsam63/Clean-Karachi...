@@ -4,7 +4,7 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import { Navbar, Footer } from "@/components/chrome";
 import { EcoAI } from "@/components/ecoai";
 import { ToastProvider } from "@/components/ui";
-import { Preloader } from "@/components/motion";
+import { Preloader, CustomCursor } from "@/components/motion";
 config.autoAddCss = false;
 
 export const metadata = {
@@ -16,7 +16,7 @@ export const metadata = {
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
 };
-export const viewport = { themeColor: "#171717", width: "device-width", initialScale: 1 };
+export const viewport = { themeColor: "#050505", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
@@ -24,8 +24,9 @@ export default function RootLayout({ children }) {
       <body>
         <ToastProvider>
           <Preloader />
+          <CustomCursor />
           <Navbar />
-          <main className="min-h-screen pt-[68px]">{children}</main>
+          <main className="min-h-screen pt-[72px]">{children}</main>
           <Footer />
           <EcoAI />
         </ToastProvider>
