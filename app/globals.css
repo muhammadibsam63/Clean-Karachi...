@@ -158,3 +158,81 @@ table.tbl tbody tr:hover{background:rgba(214,173,85,.04)}
   html{scroll-behavior:auto}
   .marquee-track{animation:none}
 }
+
+/* ============================================================
+   HOMEPAGE PRO MAX additions (append-only; no existing class
+   changed). Gold/onyx only, transform/opacity animations.
+   ============================================================ */
+/* faster metallic sweep for hero display words */
+.text-metallic-sweep{background:linear-gradient(105deg,#A98239 0%,#D6AD55 28%,#FFF3D6 50%,#F4D184 58%,#D6AD55 74%,#A98239 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:metalSweep 4.6s ease-in-out infinite}
+@keyframes metalSweep{0%{background-position:110% 50%}55%,100%{background-position:-60% 50%}}
+/* animated gold underline (mask reveal, ends visible) */
+.hero-underline{display:block;height:3px;background:linear-gradient(90deg,#A98239,#F4D184 55%,transparent);transform-origin:left;animation:underlineIn 1.15s cubic-bezier(.22,1,.36,1) 1s both}
+@keyframes underlineIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+/* diagonal light sweep across a section/frame */
+.sweep-overlay{overflow:hidden}
+.sweep-overlay::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(244,209,132,.07) 50%,transparent 58%);transform:translateX(-55%);animation:lightSweep 7.5s ease-in-out infinite;pointer-events:none}
+@keyframes lightSweep{0%,55%{transform:translateX(-55%)}90%,100%{transform:translateX(55%)}}
+/* SVG gold data streams: dashes flow like moving pulses */
+.data-stream{stroke-dasharray:3 13;animation:dashFlow 1.5s linear infinite}
+.data-stream-slow{stroke-dasharray:10 16;animation:dashFlow 3.4s linear infinite}
+.data-stream-rev{stroke-dasharray:2 10;animation:dashFlowRev 2.1s linear infinite}
+@keyframes dashFlow{to{stroke-dashoffset:-32}}
+@keyframes dashFlowRev{to{stroke-dashoffset:24}}
+/* counter-rotating monitoring rings (SVG groups) */
+.ring-rotate{animation:spinSlow 38s linear infinite;transform-origin:center;transform-box:fill-box}
+.ring-rotate-rev{animation:spinRev 52s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+/* floating stat chips */
+.chip-float{animation:floatY 6.5s ease-in-out infinite}
+.chip-float-alt{animation:floatY 7.8s ease-in-out -2.4s infinite}
+/* hover light-follow (JS sets --mx/--my; gold radial only) */
+.spotlight{position:relative}
+.spotlight::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(214,173,85,.13),transparent 65%)}
+.spotlight:hover::before{opacity:1}
+/* gold border sweep along the top edge on hover */
+.border-sweep{position:relative}
+.border-sweep::after{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,#F4D184,transparent);transform:scaleX(0);transform-origin:left;transition:transform .65s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:3}
+.border-sweep:hover::after{transform:scaleX(1)}
+/* shine pass for primary CTAs */
+.btn-shine{position:relative}
+.btn-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,243,214,.5) 50%,transparent 62%);transform:translateX(-120%);transition:transform .8s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.btn-shine:hover::after{transform:translateX(120%)}
+/* ghost outline marquee (massive background type) */
+.ghost-marquee{overflow:hidden;white-space:nowrap}
+.ghost-track{display:inline-flex;will-change:transform;animation:ghostMove 46s linear infinite}
+.ghost-track-rev{animation-direction:reverse}
+@keyframes ghostMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ghost-word{color:transparent;-webkit-text-stroke:1px rgba(214,173,85,.22)}
+/* scroll indicator: vertical line with travelling dot */
+.scroll-line{position:relative;width:1px;height:52px;background:linear-gradient(180deg,rgba(214,173,85,.55),rgba(214,173,85,.06));overflow:hidden}
+.scroll-line::after{content:"";position:absolute;left:0;top:-14px;width:1px;height:14px;background:#F4D184;animation:scrollDot 2.1s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes scrollDot{0%{transform:translateY(0)}70%,100%{transform:translateY(70px)}}
+/* EcoAI chat bubbles cascade in (ends visible) */
+.chat-in{animation:chatIn .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes chatIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.caret-blink{display:inline-block;width:2px;height:1em;vertical-align:-.15em;background:var(--gold);animation:caretBlink 1.1s steps(1) infinite}
+@keyframes caretBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+/* arc / sparkline draw-in (dash lengths set inline via --len) */
+.arc-draw{stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);animation:arcDraw 1.7s cubic-bezier(.22,1,.36,1) .15s both}
+@keyframes arcDraw{to{stroke-dashoffset:var(--off,0)}}
+.spark-draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:arcDraw 2s cubic-bezier(.22,1,.36,1) .2s both;--off:0}
+/* slow editorial image zoom on hover */
+.img-zoom{transition:transform 1.4s cubic-bezier(.22,1,.36,1),filter .8s ease}
+.group:hover .img-zoom{transform:scale(1.07)}
+/* pulsing live dot with expanding halo */
+.live-dot{position:relative}
+.live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(244,209,132,.7);animation:liveHalo 2.2s ease-out infinite}
+@keyframes liveHalo{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+/* proportional data bars grow from left */
+.bar-grow{transform-origin:left;animation:barGrow 1.3s cubic-bezier(.22,1,.36,1) both}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  .ghost-track,.sweep-overlay::before,.data-stream,.data-stream-slow,.data-stream-rev,
+  .ring-rotate,.ring-rotate-rev,.chip-float,.chip-float-alt,.scroll-line::after,
+  .live-dot::after,.caret-blink,.text-metallic-sweep{animation:none}
+  .hero-underline,.chat-in,.arc-draw,.spark-draw,.bar-grow{animation:none}
+  .arc-draw{stroke-dashoffset:var(--off,0)}
+  .spark-draw{stroke-dashoffset:0}
+}

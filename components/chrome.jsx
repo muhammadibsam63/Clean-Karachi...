@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLeaf, faBars, faXmark, faMagnifyingGlass, faBell, faChevronDown, faRightFromBracket, faGauge, faLocationDot, faEnvelope, faArrowRight, faArrowUp } from "@fortawesome/free-solid-svg-icons";
-import { faWhatsapp, faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { api, useToast } from "./ui";
 import { Magnetic } from "./motion";
 import { ROLE_HOME, ROLE_LABELS } from "@/lib/constants";
@@ -245,14 +245,12 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-sub">One connected platform for citizens, collection teams, municipal authorities and environmental organizations across Karachi.</p>
             <div className="mt-6 space-y-2.5 text-sm text-sub">
               <p><FontAwesomeIcon icon={faLocationDot} className="mr-2.5 w-4 text-gold" />Karachi, Sindh, Pakistan</p>
-              <p><FontAwesomeIcon icon={faEnvelope} className="mr-2.5 w-4 text-gold" /><a className="link-underline hover:text-goldbright" href="mailto:muhammadibsam63@gmail.com">muhammadibsam63@gmail.com</a></p>
-              <p><FontAwesomeIcon icon={faWhatsapp} className="mr-2.5 w-4 text-gold" /><a className="link-underline hover:text-goldbright" href="https://wa.me/923228742404" target="_blank" rel="noreferrer">+92 322 8742404</a></p>
-              <p><FontAwesomeIcon icon={faInstagram} className="mr-2.5 w-4 text-gold" /><a className="link-underline hover:text-goldbright" href="https://instagram.com/muhammad_ibsam_09" target="_blank" rel="noreferrer">@muhammad_ibsam_09</a></p>
+              <p><FontAwesomeIcon icon={faEnvelope} className="mr-2.5 w-4 text-gold" /><a className="link-underline hover:text-goldbright" href="mailto:owais010.com@gmail.com">owais010.com@gmail.com</a></p>
+              <p><FontAwesomeIcon icon={faWhatsapp} className="mr-2.5 w-4 text-gold" /><a className="link-underline hover:text-goldbright" href="https://wa.me/923132349376" target="_blank" rel="noreferrer">+92 313 2349376</a></p>
             </div>
             <div className="mt-6 flex gap-2">
-              <a href="https://wa.me/923228742404" target="_blank" rel="noreferrer" aria-label="WhatsApp" className={iconBtn}><FontAwesomeIcon icon={faWhatsapp} /></a>
-              <a href="https://instagram.com/muhammad_ibsam_09" target="_blank" rel="noreferrer" aria-label="Instagram" className={iconBtn}><FontAwesomeIcon icon={faInstagram} /></a>
-              <a href="mailto:muhammadibsam63@gmail.com" aria-label="Email" className={iconBtn}><FontAwesomeIcon icon={faEnvelope} /></a>
+              <a href="https://wa.me/923132349376" target="_blank" rel="noreferrer" aria-label="WhatsApp" className={iconBtn}><FontAwesomeIcon icon={faWhatsapp} /></a>
+              <a href="mailto:owais010.com@gmail.com" aria-label="Email" className={iconBtn}><FontAwesomeIcon icon={faEnvelope} /></a>
             </div>
           </div>
           {cols.map(([title, links]) => (

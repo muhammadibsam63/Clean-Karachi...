@@ -19,7 +19,7 @@ const Doc = ({ eyebrow, title, text, sections }) => (<>
             </a>
           ))}
         </nav>
-        <p className="mt-6 text-sm leading-relaxed text-[#696969]">Last updated: December 2026.<br />Questions: <a href="mailto:muhammadibsam63@gmail.com" className="break-all text-[#D6AD55] hover:underline">muhammadibsam63@gmail.com</a></p>
+        <p className="mt-6 text-sm leading-relaxed text-[#696969]">Last updated: December 2026.<br />Questions: <a href="mailto:owais010.com@gmail.com" className="break-all text-[#D6AD55] hover:underline">owais010.com@gmail.com</a></p>
       </Reveal>
       <Reveal className="min-w-0 lg:col-span-8" delay={0.08}>
         <div className="border-t border-[rgba(214,173,85,.14)]">
@@ -32,7 +32,7 @@ const Doc = ({ eyebrow, title, text, sections }) => (<>
             </article>
           ))}
         </div>
-        <p className="mt-8 text-sm text-[#696969]">Last updated: December 2026. Questions: muhammadibsam63@gmail.com</p>
+        <p className="mt-8 text-sm text-[#696969]">Last updated: December 2026. Questions: owais010.com@gmail.com</p>
       </Reveal>
     </div>
   </section>
@@ -63,5 +63,5 @@ export const AccessibilityPage = () => <Doc eyebrow="Accessibility" title="Clean
     ["What we do", ["Semantic headings and landmarks, labelled form fields and buttons, keyboard-focusable controls, sufficient gold-on-graphite contrast, responsive layouts for phones and desktops, and reduced-motion support that disables animations when your device requests it."]],
     ["Maps", ["Map information is also available as a list view on the Live Garbage Map, so report details never depend on interacting with the map alone."]],
     ["Known limitations", ["Some third-party map tiles and uploaded photos may not have text descriptions. We are improving alt text and screen-reader announcements over time."]],
-    ["Feedback", ["If any part of CleanKarachi is hard to use with assistive technology, contact muhammadibsam63@gmail.com or WhatsApp +92 322 8742404 and we will prioritize a fix."]],
+    ["Feedback", ["If any part of CleanKarachi is hard to use with assistive technology, contact owais010.com@gmail.com or WhatsApp +92 313 2349376 and we will prioritize a fix."]],
   ]} />;

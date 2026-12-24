@@ -3,7 +3,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTrash, faCamera, faLocationCrosshairs, faLeaf, faTriangleExclamation, faCircleCheck, faMagnifyingGlass, faList, faMap, faRecycle, faTree, faUsers, faCalendarDays, faLocationDot, faWind, faTemperatureHalf, faAward, faPaperPlane, faSpinner, faTruckFast, faClipboardList, faSeedling, faArrowRight, faEnvelope, faPhone, faHashtag, faIndustry, faBottleWater, faRoadBarrier, faHouseChimneyCrack, faSackXmark } from "@fortawesome/free-solid-svg-icons";
+import { faTrash, faCamera, faLocationCrosshairs, faLeaf, faTriangleExclamation, faCircleCheck, faMagnifyingGlass, faList, faMap, faRecycle, faTree, faUsers, faCalendarDays, faLocationDot, faWind, faTemperatureHalf, faAward, faPaperPlane, faSpinner, faTruckFast, faClipboardList, faSeedling, faArrowRight, faEnvelope, faPhone, faIndustry, faBottleWater, faRoadBarrier, faHouseChimneyCrack, faSackXmark } from "@fortawesome/free-solid-svg-icons";
 import { api, useFetch, useToast, EmptyState, SkeletonCards, StatusBadge, Badge, ActionButton, uploadImage, fmtDate } from "./ui";
 import { PageHero, Section, CampaignCards, FaqAccordion, EnvSummary, FeatureGrid } from "./public";
 import { Reveal } from "./motion";
@@ -896,9 +896,8 @@ export function ContactPage() {
   };
   const channels = [
     [faLocationDot, "Location", "Karachi, Sindh, Pakistan", null],
-    [faEnvelope, "Email", "muhammadibsam63@gmail.com", "mailto:muhammadibsam63@gmail.com"],
-    [faPhone, "WhatsApp", "+92 322 8742404", "https://wa.me/923228742404"],
-    [faHashtag, "Instagram", "@muhammad_ibsam_09", "https://instagram.com/muhammad_ibsam_09"],
+    [faEnvelope, "Email", "owais010.com@gmail.com", "mailto:owais010.com@gmail.com"],
+    [faPhone, "WhatsApp", "+92 313 2349376", "https://wa.me/923132349376"],
   ];
   return (<>
     <PageHero eyebrow="Contact" title="Talk to CleanKarachi" text="Questions, partnership requests, recycling center verification, or feedback — send us a message and it lands in the admin inbox." />
