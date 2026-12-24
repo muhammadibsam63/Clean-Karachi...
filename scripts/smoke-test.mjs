@@ -35,6 +35,12 @@ console.log(`  INFO environment: available=${env.data.available} temp=${env.data
 const ai = await call("/api/ai/chat", { method: "POST", body: { message: "How do I recycle plastic?" } });
 check("EcoAI answers (basic mode ok)", ai.status === 200 && ai.data.reply.length > 20, JSON.stringify(ai.json).slice(0, 200));
 console.log(`  INFO EcoAI mode=${ai.data.mode}`);
+const aiHi = await call("/api/ai/chat", { method: "POST", body: { message: "hi", conversationId: null, history: [{ role: "assistant", content: "Assalam-o-Alaikum!" }, { role: "user", content: "hi" }] } });
+check("EcoAI widget first message 'hi' (conversationId null) friendly 200", aiHi.status === 200 && aiHi.data.reply.length > 20 && !/could not answer|Please type a question/i.test(aiHi.data.reply), JSON.stringify(aiHi.json).slice(0, 200));
+const aiSalam = await call("/api/ai/chat", { method: "POST", body: { message: "salam", conversationId: null, history: [] } });
+check("EcoAI 'salam' friendly 200", aiSalam.status === 200 && aiSalam.data.reply.length > 20, JSON.stringify(aiSalam.json).slice(0, 200));
+const aiEmpty = await call("/api/ai/chat", { method: "POST", body: { message: "   ", conversationId: null, history: [] } });
+check("EcoAI empty message graceful 422", aiEmpty.status === 422);
 const aiAqi = await call("/api/ai/chat", { method: "POST", body: { message: "What is the AQI right now?" } });
 check("EcoAI does not invent AQI", !/\bAQI is \d+/.test(aiAqi.data.reply));
 const suggest = await call("/api/ai/suggest", { method: "POST", body: { text: "plastic bottles dumped near drain" } });

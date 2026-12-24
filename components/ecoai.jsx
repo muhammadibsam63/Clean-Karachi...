@@ -69,12 +69,15 @@ export function EcoAI() {
     const next = [...messages, { role: "user", content: msg }];
     setMessages(next);
     try {
-      const d = await api("/api/ai/chat", { method: "POST", body: JSON.stringify({ message: msg, conversationId, history: next.slice(-8) }) });
+      const d = await api("/api/ai/chat", { method: "POST", body: JSON.stringify({ message: msg, ...(conversationId ? { conversationId } : {}), history: next.slice(-8) }) });
       setMessages([...next, { role: "assistant", content: d.reply }]);
       setLabel(d.label); if (d.conversationId) setConversationId(d.conversationId);
     } catch (e) {
-      setMessages([...next, { role: "assistant", content: `Sorry, EcoAI could not answer right now: ${e.message}` }]);
-    } finally { setBusy(false); }
+      const friendly = /busy/i.test(e.message || "")
+        ? "EcoAI is busy right now. Please wait a minute and try again."
+        : "Sorry, I could not reach EcoAI just now. Please try again in a moment — or ask me about recycling, reporting garbage or cleanup campaigns.";
+      setMessages([...next, { role: "assistant", content: friendly }]);
+    } finally { setBusy(false); setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 30); }
   };
   const newChat = () => { setMessages([{ role: "assistant", content: "New conversation started. How can EcoAI help you today?" }]); setConversationId(null); };
   const removeChat = async (id) => { try { await api("/api/ai/chat", { method: "DELETE", body: JSON.stringify({ id }) }); setHistory(history.filter((h) => h._id !== id)); toast("Conversation deleted."); } catch (e) { toast(e.message, "error"); } };
